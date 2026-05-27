@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistem Curah Hujan & Agroklimatologi Indonesia</title>
+    <script>
+      (function() {
+        try {
+          var currentFetch = window.fetch;
+          
+          function defineFetch(obj) {
+            try {
+              Object.defineProperty(obj, 'fetch', {
+                get: function() {
+                  return currentFetch;
+                },
+                set: function(val) {
+                  currentFetch = val;
+                },
+                configurable: true,
+                enumerable: true
+              });
+            } catch (inner) {
+              try {
+                delete obj.fetch;
+                Object.defineProperty(obj, 'fetch', {
+                  get: function() {
+                    return currentFetch;
+                  },
+                  set: function(val) {
+                    currentFetch = val;
+                  },
+                  configurable: true,
+                  enumerable: true
+                });
+              } catch (e) {
+                // If window or self cannot be redefined, attempt on Window prototype
+                if (typeof Window !== 'undefined' && obj === window) {
+                  try {
+                    Object.defineProperty(Window.prototype, 'fetch', {
+                      get: function() {
+                        return currentFetch;
+                      },
+                      set: function(val) {
+                        currentFetch = val;
+                      },
+                      configurable: true,
+                      enumerable: true
+                    });
+                  } catch (protoErr) {
+                    console.warn("Could not patch Window.prototype.fetch:", protoErr);
+                  }
+                }
+              }
+            }
+          }
+          
+          if (currentFetch) {
+            defineFetch(window);
+            if (typeof self !== 'undefined' && self !== window) {
+              defineFetch(self);
+            }
+          }
+        } catch (e) {
+          console.warn("Fetch fallback bypass:", e);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

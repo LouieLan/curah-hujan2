@@ -1,0 +1,6 @@
+{
+  "name": "Curah Hujan Indonesia",
+  "description": "Visualisasi data curah hujan tahunan dan pola musiman di Indonesia secara interaktif, dilengkapi dengan asisten cerdas berbasis Gemini AI untuk dampak pertanian dan lingkungan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

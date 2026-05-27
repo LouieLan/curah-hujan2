@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  
+  --color-rain-primary: #1e293b;
+  --color-rain-accent: #2563eb;
+  --color-rain-bg-dark: #f1f5f9;
+}
+
+/* Custom fade scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.25);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.45);
+}
+
+/* Premium Glassmorphic Styles precisely matching the reference image */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 
+    0 8px 32px 0 rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.2);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel:hover {
+  background: rgba(255, 255, 255, 0.48);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow: 
+    0 16px 48px 0 rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Complex 3D glass orb container */
+.glass-orb-wrapper {
+  perspective: 1000px;
+}
+
+/* Translucent glass sphere with internal blue-indigo glowing liquid core */
+.glass-sphere-glowing {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 
+    0 20px 50px rgba(0, 0, 0, 0.08),
+    inset 10px 10px 25px rgba(255, 255, 255, 0.8),
+    inset -10px -10px 25px rgba(15, 23, 42, 0.05),
+    inset 0 0 40px rgba(255, 255, 255, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Blue core inside sphere as in the reference image */
+.glass-sphere-glowing::before {
+  content: '';
+  position: absolute;
+  top: 15%;
+  left: 15%;
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2563eb 0%, #3b82f6 40%, #1d4ed8 70%, #000000 100%);
+  filter: blur(1px);
+  opacity: 0.85;
+  mix-blend-mode: normal;
+  box-shadow: 
+    0 0 30px rgba(37, 99, 235, 0.6),
+    inset -5px -5px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Reflective flare shine line on the sphere */
+.glass-sphere-glowing::after {
+  content: '';
+  position: absolute;
+  top: 5%;
+  left: 15%;
+  width: 50%;
+  height: 25%;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 100%);
+  transform: rotate(-15deg);
+}
+
+/* Perfect Glass rings as seen in reference list */
+.glass-ring {
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 
+    0 8px 24px rgba(0,0,0,0.03),
+    inset 4px 4px 12px rgba(255,255,255,0.7),
+    inset -4px -4px 12px rgba(0,0,0,0.02);
+}
+
+/* Soft white and colored light shining diagonal beam */
+.light-shine-beam {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.75) 25%,
+    rgba(240, 246, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0) 75%
+  );
+  filter: blur(50px);
+  pointer-events: none;
+}
+
+/* Subtle silver-white light leak representing pure cool refraction rather than yellow sunlight */
+.rainbow-light-leak {
+  background: radial-gradient(
+    100% 100% at 30% 20%,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(244, 247, 254, 0.6) 30%,
+    rgba(224, 235, 255, 0.35) 60%,
+    rgba(245, 247, 250, 0.1) 85%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+/* Physics-based rising, size-shifting and swaying bubble animation */
+@keyframes rise-and-fade {
+  0% {
+    transform: translateY(10px) translateX(0) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.72;
+    transform: translateY(-20px) translateX(-2px) scale(1);
+  }
+  45% {
+    transform: translateY(-90px) translateX(3px) scale(1.1);
+    opacity: 0.6;
+  }
+  75% {
+    transform: translateY(-160px) translateX(-4px) scale(0.95);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-250px) translateX(1px) scale(0.5);
+    opacity: 0;
+  }
+}
+
+.animate-bubble-rise-1 {
+  animation: rise-and-fade 2.4s infinite linear;
+}
+.animate-bubble-rise-2 {
+  animation: rise-and-fade 1.9s infinite linear;
+}
+.animate-bubble-rise-3 {
+  animation: rise-and-fade 2.7s infinite linear;
+}
+.animate-bubble-rise-4 {
+  animation: rise-and-fade 2.1s infinite linear;
+}
+
+
+
